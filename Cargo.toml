@@ -1,7 +1,0 @@
-[package]
-name = "bug-free-potato-githubrecommendedthisnameanditwasfunnytomelol"
-version = "0.1.0"
-edition = "2024"
-
-[dependencies]
-pdfluent = "1.5.1"

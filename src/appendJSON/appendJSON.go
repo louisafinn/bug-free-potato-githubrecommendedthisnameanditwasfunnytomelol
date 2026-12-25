@@ -39,3 +39,56 @@ func AppendToLabelFile(data LabelData, path string) any {
 	}
 	return os.WriteFile(path, bytesToWrite, 0o644)
 }
+
+func RemoveLabelFromFile(filePath string, path string) error {
+	file, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+
+	var items []LabelData
+	if len(file) > 0 {
+		if err := json.Unmarshal(file, &items); err != nil {
+			return err
+		}
+	}
+
+	items = slices.DeleteFunc(items, func(item LabelData) bool {
+		return item.FilePath == filePath // true means remove
+	})
+
+	bytesToWrite, err := json.MarshalIndent(items, "", "  ")
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(path, bytesToWrite, 0o644)
+}
+
+
+func RemoveFromLabelFile(filePath string, path string) (bool, error) {
+	file, err := os.ReadFile(path)
+	if err != nil {
+		return false, err
+	}
+
+	var items []LabelData
+	if len(file) > 0 {
+		if err := json.Unmarshal(file, &items); err != nil {
+			return false, err
+		}
+	}
+
+	before := len(items)
+	items = slices.DeleteFunc(items, func(item LabelData) bool {
+		return item.FilePath == filePath
+	})
+	if len(items) == before {
+		return false, nil
+	}
+
+	bytesToWrite, err := json.MarshalIndent(items, "", "  ")
+	if err != nil {
+		return false, err
+	}
+	return true, os.WriteFile(path, bytesToWrite, 0o644)
+}

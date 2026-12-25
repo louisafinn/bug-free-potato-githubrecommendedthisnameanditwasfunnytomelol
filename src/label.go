@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"label/appendJSON"
 	"os"
@@ -87,6 +88,22 @@ func main() {
 		} else {
 			fmt.Printf("Error: Label %v doesn't exist", args[2])
 		}
+	case "rip":
+		if len(args) < 4 {
+			fmt.Println("Usage: label rip <Filename> <Labelname>")
+			return
+		}
+		path := filepath.Join(dir, args[3]+".json")
+		removed, err := appendJSON.RemoveFromLabelFile(fetchFilePath(args[2]), path)
+		if errors.Is(err, os.ErrNotExist) {
+			fmt.Printf("Error: Label %v doesn't exist\n", args[3])
+		} else if err != nil {
+			fmt.Println("Error:", err)
+		} else if !removed {
+			fmt.Printf("File \"%v\" doesn't have label \"%v\"\n", args[2], args[3])
+		} else {
+			fmt.Printf("Removed label \"%v\" from file \"%v\"\n", args[3], args[2])
+		}
 	case "check":
 		rawJson, _ := os.ReadFile(filepath.Join(dir, args[2]+".json"))
 		var items []appendJSON.LabelData
@@ -95,7 +112,6 @@ func main() {
 	case "help":
 		fmt.Print("Label -- Written by: Louisa Finn Otto (github: https://github.com/louisafinn/)\n==============================================================================\n\nUsage: label <option> <parameter1> [<parameter2>]\n\nOptions:\n> 'help'                        - Shows this help screen\n> 'new <Labelname>'             - Creates new label\n> 'slap <Labelname> <Filename>' - Puts an already existing label onto a file in your current working dir\n> 'check <Labelname>'           - Lists every item with specified label\n> 'rip <Filename> <Labelname>'  - Removes specified label from specified file\n> 'version'                     - Prints out the current 'Label' version\n")
 	case "version":
-		fmt.Println("Label -- Written by: Louisa Finn Otto (github: https://github.com/louisafinn/)\n==============================================================================\n\nVersion: Label@1.0.2")
+		fmt.Println("Label -- Written by: Louisa Finn Otto (github: https://github.com/louisafinn/)\n==============================================================================\n\nVersion: Label@1.0.3")
 	}
-
 }

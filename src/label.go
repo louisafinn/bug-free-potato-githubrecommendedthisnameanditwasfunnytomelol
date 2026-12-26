@@ -110,9 +110,9 @@ func main() {
 		json.Unmarshal(rawJson, &items)
 		formatItemList(items)
 	case "help":
-		fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nUsage: label <option> <parameter1> [<parameter2>]\n\nOptions:\n> 'help'                        - Shows this help screen\n> 'new <Labelname>'             - Creates new label\n> 'slap <Labelname> <Filename>' - Puts an already existing label onto a file in your current working dir\n> 'check <Labelname>'           - Lists every item with specified label\n> 'rip <Filename> <Labelname>'  - Removes specified label from specified file\n> 'version'                     - Prints out the current 'Label' version\n")
+		fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nUsage: label <option> <parameter1> [<parameter2>]\n\nOptions:\n> 'help'                        - Shows this help screen\n> 'new <Labelname>'             - Creates new label\n> 'slap <Labelname> <Filename>' - Puts an already existing label onto a file in your current working dir\n> 'check <Labelname>'           - Lists every item with specified label\n> 'rip <Filename> <Labelname>'  - Removes specified label from specified file\n> 'version'                     - Prints out the current 'Label' version\n> 'trash <Labelname>'           - Trashes specified label\n")
 	case "version":
-		fmt.Println("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nVersion: Label@1.1.1")
+		fmt.Println("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nVersion: Label@1.1.2")
 	case "trash":
 		if scanFor(labels, args[2]) {
 			os.Remove(filepath.Join(dir, args[2]+".json"))

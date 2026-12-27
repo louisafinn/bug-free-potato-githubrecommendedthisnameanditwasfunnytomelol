@@ -110,15 +110,33 @@ func main() {
 		json.Unmarshal(rawJson, &items)
 		formatItemList(items)
 	case "help":
-		fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nUsage: label <option> <parameter1> [<parameter2>]\n\nOptions:\n> 'help'                        - Shows this help screen\n> 'new <Labelname>'             - Creates new label\n> 'slap <Labelname> <Filename>' - Puts an already existing label onto a file in your current working dir\n> 'check <Labelname>'           - Lists every item with specified label\n> 'rip <Filename> <Labelname>'  - Removes specified label from specified file\n> 'version'                     - Prints out the current 'Label' version\n> 'trash <Labelname>'           - Trashes specified label\n")
+		// fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nUsage: label <option> <parameter1> [<parameter2>]\n\nOptions:\n> 'help'                        - Shows this help screen\n> 'new <Labelname>'             - Creates new label\n> 'slap <Labelname> <Filename>' - Puts an already existing label onto a file in your current working dir\n> 'check <Labelname>'           - Lists every item with specified label\n> 'rip <Filename> <Labelname>'  - Removes specified label from specified file\n> 'version'                     - Prints out the current 'Label' version\n> 'trash <Labelname>'           - Trashes specified label\n> 'inventory'                   - Outputs your whole inventory of labels\n")
+		fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\n")
+		fmt.Print("Usage: label <option> <parameter1> [<parameter2>]\n\nOptions:")
+		fmt.Print("\n> 'help'                        - Shows this help screen")
+		fmt.Print("\n> 'new <Labelname>'             - Creates new label")
+		fmt.Print("\n> 'slap <Labelname> <Filename>' - Puts an already existing label onto a file in your current working dir")
+		fmt.Print("\n> 'check <Labelname>'           - Lists every item with specified label")
+		fmt.Print("\n> 'rip <Filename> <Labelname>'  - Removes specified label from specified file")
+		fmt.Print("\n> 'version'                     - Prints out the current 'Label' version")
+		fmt.Print("\n> 'trash <Labelname>'           - Trashes specified label")
+		fmt.Print("\n> 'inventory'                   - Outputs your whole inventory of labels\n")
+
 	case "version":
-		fmt.Println("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nVersion: Label@1.1.2")
+		fmt.Println("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nVersion: Label@1.1.3")
 	case "trash":
 		if scanFor(labels, args[2]) {
 			os.Remove(filepath.Join(dir, args[2]+".json"))
 			fmt.Printf("Successfully trashed label \"%v\"", args[2])
 		} else {
 			fmt.Printf("Couldn't find label \"%v\"", args[2])
+		}
+	case "inventory":
+		for _, item := range labels {
+			rawJson, _ := os.ReadFile(filepath.Join(dir, item.Name()+".json"))
+			var items []appendJSON.LabelData
+			json.Unmarshal(rawJson, &items)
+			fmt.Printf("Label \""+red+bold+"%v"+reset+"\"\n", item.Name())
 		}
 	}
 }

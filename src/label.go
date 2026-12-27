@@ -67,7 +67,10 @@ func main() {
 
 	switch args[1] {
 	case "new":
-
+		if len(args) > 3 || len(args) < 3 {
+			fmt.Println("Error: Wrong usage \nCorrect usage: label new <Labelname>\n")
+			return
+		}
 		path := filepath.Join(dir, args[2]+".json")
 
 		if scanFor(labels, args[2]) == true {
@@ -76,6 +79,10 @@ func main() {
 			os.Create(path)
 		}
 	case "slap":
+		if len(args) < 4 || len(args) > 4 {
+			fmt.Println("Error: Wrong usage \nCorrect usage: label slap <Labelname> <Filename>")
+			return
+		}
 		path := filepath.Join(dir, args[2]+".json")
 		if scanFor(labels, args[2]) && checkForFile(args[3]) {
 			f := appendJSON.LabelData{FileName: args[3], FilePath: fetchFilePath(args[3])}
@@ -89,8 +96,8 @@ func main() {
 			fmt.Printf("Error: Label %v doesn't exist", args[2])
 		}
 	case "rip":
-		if len(args) < 4 {
-			fmt.Println("Usage: label rip <Filename> <Labelname>")
+		if len(args) < 4 || len(args) > 4 {
+			fmt.Println("Error: Wrong usage \nCorrect usage: label rip <Filename> <Labelname>")
 			return
 		}
 		path := filepath.Join(dir, args[3]+".json")
@@ -105,13 +112,16 @@ func main() {
 			fmt.Printf("Removed label \"%v\" from file \"%v\"\n", args[3], args[2])
 		}
 	case "check":
+		if len(args) > 3 || len(args) < 3 {
+			fmt.Println("Error: Wrong usage \nCorrect usage: label check <Labelname>")
+			return
+		}
 		rawJson, _ := os.ReadFile(filepath.Join(dir, args[2]+".json"))
 		var items []appendJSON.LabelData
 		json.Unmarshal(rawJson, &items)
 		formatItemList(items)
 	case "help":
-		// fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nUsage: label <option> <parameter1> [<parameter2>]\n\nOptions:\n> 'help'                        - Shows this help screen\n> 'new <Labelname>'             - Creates new label\n> 'slap <Labelname> <Filename>' - Puts an already existing label onto a file in your current working dir\n> 'check <Labelname>'           - Lists every item with specified label\n> 'rip <Filename> <Labelname>'  - Removes specified label from specified file\n> 'version'                     - Prints out the current 'Label' version\n> 'trash <Labelname>'           - Trashes specified label\n> 'inventory'                   - Outputs your whole inventory of labels\n")
-		fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\n")
+		fmt.Print("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n======================================================================================\n\n")
 		fmt.Print("Usage: label <option> <parameter1> [<parameter2>]\n\nOptions:")
 		fmt.Print("\n> 'help'                        - Shows this help screen")
 		fmt.Print("\n> 'new <Labelname>'             - Creates new label")
@@ -121,15 +131,18 @@ func main() {
 		fmt.Print("\n> 'version'                     - Prints out the current 'Label' version")
 		fmt.Print("\n> 'trash <Labelname>'           - Trashes specified label")
 		fmt.Print("\n> 'inventory'                   - Outputs your whole inventory of labels\n")
-
 	case "version":
-		fmt.Println("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n==============================================================================\n\nVersion: Label@1.1.3")
+		fmt.Println("Label -- Written by: Louisa Alessa Otto (github: https://github.com/loulessthanthree/)\n======================================================================================\n\nVersion: Label@1.1.4")
 	case "trash":
+		if len(args) > 3 || len(args) < 3 {
+			fmt.Println("Error: Wrong usage \nCorrect usage: label trash <Labelname>")
+			return
+		}
 		if scanFor(labels, args[2]) {
 			os.Remove(filepath.Join(dir, args[2]+".json"))
-			fmt.Printf("Successfully trashed label \"%v\"", args[2])
+			fmt.Printf("Successfully trashed label \"%v\"\n", args[2])
 		} else {
-			fmt.Printf("Couldn't find label \"%v\"", args[2])
+			fmt.Printf("Couldn't find label \"%v\"\n", args[2])
 		}
 	case "inventory":
 		for _, item := range labels {
